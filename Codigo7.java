@@ -1,39 +1,57 @@
-public class Código7 {
 
-    Scanner s = new Scanner();
+//imports
+import java.text.Normalizer;
+import java.util.HashMap;
+import java.util.Scanner;
 
-    HashMap<Byte, Double> ca = new HashMap<>();
+//corregir nombre clase
+public class Codigo7 {
+
+    // Función que se podria implementar para normalizar texto (quita tildes, espacios y pone en minúscula)
+    public static String normalizar(String texto) {
+        texto = texto.trim().toLowerCase();
+        texto = Normalizer.normalize(texto, Normalizer.Form.NFD);
+        return texto.replaceAll("\\p{InCombiningDiacriticalMarks}+", "");
+    }
+  public static void main(String[] args) {
+    // system.in
+    Scanner s = new Scanner(System.in);
+
+    // uso de tipo de dato correcto
+    HashMap<String, String> capitales = new HashMap<>();
 
     capitales.put("Canadá", "Otawwa");
     capitales.put("Estados Unidos", "Washington DC");
     capitales.put("México", "México DF");
     capitales.put("Belice", "Belmopán");
     capitales.put("Costa rica", "San José");
-    capitales.put("El Salvador");
+    // agregar, segundo string
+    capitales.put("El Salvador", "San Salvador");
     capitales.put("Guatemala", "Ciudad de Guatemala");
     capitales.put("Honduras", "Tegucigalpa");
     capitales.put("Nicaragua", "Managua");
     capitales.put("Panamá", "Panamá");
-   
-    Sting c = "";
+
+    //correciones ortograficas y variables mas descriptivas
+    String pais;
 
     do {
-      System.in.print("Escribe el nombre de un país y te diré su capital: ");
-      c = s.nextDouble();
-      
-      if (!c.equal("salir")) {
-        if (ca.containsValue(c)) {
-          System.print("La capital de " + c);
-          System.out.println(" es " + ca.put(c));
+      System.out.print("Escribe el nombre de un país y te diré su capital (escribe 'salir' para terminar): ");
+      pais = s.nextLine().trim();
+
+      if (!pais.equalsIgnoreCase("salir")) {
+        //uso correcto de hasmap key value
+        if (capitales.containsKey(pais)) {
+          System.out.println("La capital de " + pais + " es " + capitales.get(pais));
         } else {
-          System.out.print("No conozco la respuesta ");
-          System.out.print("¿cuál es la capital de " + c + "?: ");
-          String ca = s.nextLine();
-          ca.put(c, ca);
-          System.out.println("Gracias por enseñarme nuevas capitales");
+          System.out.print("No conozco la capital de " + pais + ". ¿Cuál es?: ");
+          String nuevaCapital = s.nextLine().trim();
+          capitales.put(pais, nuevaCapital);
+          System.out.println("Gracias por enseñarme nuevas capitales.");
         }
       }
-    } wile (!c.equals("salir");
-  }
+    } while (!pais.equalsIgnoreCase("salir"));
 
+    s.close();
+  }
 }
